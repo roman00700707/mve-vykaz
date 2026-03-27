@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1565c0" />
+  <title>MVE výkaz</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <button id="prevMonthBtn" class="nav-btn" aria-label="Předchozí měsíc">&lt;</button>
+      <div class="topbar-title">
+        <h1>MVE výkaz</h1>
+        <div id="monthLabel" class="month-label"></div>
+      </div>
+      <button id="nextMonthBtn" class="nav-btn" aria-label="Další měsíc">&gt;</button>
+    </header>
+
+    <nav class="actions">
+      <button id="showMonthBtn">Měsíc</button>
+      <button id="showSummaryBtn">Souhrn</button>
+      <button id="showExportBtn">Export</button>
+    </nav>
+
+    <main id="screenRoot"></main>
+  </div>
+
+  <template id="monthScreenTemplate">
+    <section>
+      <div id="monthCards" class="day-list"></div>
+    </section>
+  </template>
+
+  <template id="dayDetailTemplate">
+    <section class="detail-screen">
+      <div class="detail-head">
+        <h2 id="detailDate"></h2>
+        <div id="detailHoliday" class="holiday-info"></div>
+      </div>
+
+      <label>Typ dne
+        <select id="dayTypeInput">
+          <option value="BEZNY">Běžný den</option>
+          <option value="DOVOLENA">Dovolená</option>
+          <option value="NEMOC">Nemoc</option>
+          <option value="PREKAZKA">Překážka</option>
+        </select>
+      </label>
+
+      <label>Popis činnosti
+        <textarea id="workDescriptionInput" rows="4" placeholder="Např. sekání trávy + oprava agregátu"></textarea>
+      </label>
+
+      <label>Hodiny práce
+        <input id="workHoursInput" type="number" step="0.5" min="0" placeholder="např. 8" />
+      </label>
+
+      <label>Služba (hodiny)
+        <input id="serviceHoursInput" type="number" step="0.5" min="0" placeholder="např. 16 nebo 24" />
+      </label>
+
+      <div class="trip-row">
+        <span>Výjezd</span>
+        <button id="tripToggleBtn" class="trip-btn" type="button">V</button>
+      </div>
+
+      <label>Poznámka
+        <textarea id="noteInput" rows="3" placeholder="Volitelné"></textarea>
+      </label>
+
+      <div class="computed-box">
+        <strong>Zařazení práce:</strong>
+        <span id="computedCategoryLabel">Bez práce</span>
+      </div>
+
+      <div class="form-actions">
+        <button id="saveDayBtn" class="primary">Uložit</button>
+        <button id="backToMonthBtn">Zpět</button>
+      </div>
+    </section>
+  </template>
+
+  <template id="summaryScreenTemplate">
+    <section class="summary-screen">
+      <h2>Souhrn měsíce</h2>
+      <div id="summaryGrid" class="summary-grid"></div>
+      <div class="form-actions">
+        <button id="backFromSummaryBtn">Zpět</button>
+      </div>
+    </section>
+  </template>
+
+  <template id="exportScreenTemplate">
+    <section class="export-screen">
+      <h2>Export</h2>
+      <p>CSV je určeno pro Excel. PDF používá tiskové zobrazení pro uložení jako PDF.</p>
+      <div class="form-actions vertical">
+        <button id="exportCsvBtn" class="primary">Export CSV</button>
+        <button id="exportPdfBtn">Tisk / PDF</button>
+        <button id="backFromExportBtn">Zpět</button>
+      </div>
+    </section>
+  </template>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
